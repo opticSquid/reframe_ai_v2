@@ -1,5 +1,9 @@
 # Reframe AI v2
 
+## Video Demo
+
+[![Reframe Ai - Demo Day](https://markdown-videos-api.jorgenkh.no/youtube/-gDFGZmmA28?width=640&height=360)](https://youtu.be/-gDFGZmmA28)
+
 ## High Level Diagram
 ```mermaid
 %%{init: {
