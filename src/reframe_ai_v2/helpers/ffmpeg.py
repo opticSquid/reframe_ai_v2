@@ -1,5 +1,6 @@
 """This file defines functions and classes that can be used to interact with ffmpeg whenever required in the project"""
 
+from reframe_ai_v2.exceptions import AudioFileExistsError, VideoChunksExistsError
 from typing import Any
 from pathlib import Path
 import subprocess
@@ -29,7 +30,7 @@ def _check_dir_is_empty(dir_path: str) -> bool:
     return False
 
 
-def _generate_low_res_low_fps_proxy(input_video: str, output_dir: str, log: Any):
+def _generate_low_res_low_fps_proxy(input_video: str, output_dir: str, log: Any) -> str:
     """Generates a 480p proxy with timestamp burn-in and 3 minute segments."""
     # check if input video exists
     if not _check_file_exists(input_video):
@@ -38,7 +39,9 @@ def _generate_low_res_low_fps_proxy(input_video: str, output_dir: str, log: Any)
     input_filename = input_video.split("/")[-1].split(".")[0]
     output_dir = f"{output_dir}/{input_filename}"
     if _check_dir_exists(output_dir):
-        raise FileExistsError(f"Output directory already exists: {output_dir}")
+        raise VideoChunksExistsError(
+            f"Output directory already exists: {output_dir}", output_dir
+        )
     # create the output directory
     Path(output_dir).mkdir()
     # creating check filename template for ffmpeg to generate proxy chunks
@@ -60,9 +63,10 @@ def _generate_low_res_low_fps_proxy(input_video: str, output_dir: str, log: Any)
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     log.debug(f"proxy chunk generated in: {output_dir}")
+    return output_dir
 
 
-def _extract_audio(input_video: str, output_dir: str, log: Any):
+def _extract_audio(input_video: str, output_dir: str, log: Any) -> str:
     """Extracts 16kHz mono audio WAV for Whisper transcription."""
     if not _check_file_exists(input_video):
         raise FileNotFoundError(f"Input video file not found: {input_video}")
@@ -70,7 +74,9 @@ def _extract_audio(input_video: str, output_dir: str, log: Any):
     input_filename = input_video.split("/")[-1].split(".")[0]
     output_dir = f"{output_dir}/{input_filename}"
     if _check_dir_exists(output_dir):
-        raise FileExistsError(f"Output directory already exists: {output_dir}")
+        raise AudioFileExistsError(
+            f"Output directory already exists: {output_dir}", output_dir
+        )
     # create the output directory
     Path(output_dir).mkdir()
     audio_filename = f"{output_dir}/audio.wav"
@@ -91,3 +97,4 @@ def _extract_audio(input_video: str, output_dir: str, log: Any):
     # Run the command and raise an exception if ffmpeg fails
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     log.debug(f"Audio extracted to {output_dir}")
+    return output_dir

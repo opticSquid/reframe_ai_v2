@@ -24,14 +24,14 @@ def main():
         input_video = "/home/soumalya/Development/reframe_ai_v2/data/videos/video2.mp4"
         structlog.contextvars.bind_contextvars(input_video=input_video)
 
-        stage1(
+        res = stage1(
             input_video,
             "/home/soumalya/Development/reframe_ai_v2/output/audio",
             "/home/soumalya/Development/reframe_ai_v2/output/video",
             log,
         )
 
-        stage2(log)
+        stage2(res, log)
 
         log.info("Reframe AI v2 has completed its tasks.")
 

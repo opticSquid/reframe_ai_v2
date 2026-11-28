@@ -1,3 +1,4 @@
+accelerate==1.16.0
 agent-detector==2.0.0
 annotated-doc==0.0.7
 annotated-types==0.8.0
@@ -40,12 +41,15 @@ opentelemetry-proto==1.45.2
 opentelemetry-sdk==1.45.2
 opentelemetry-semantic-conventions==0.66b2
 packaging==26.4
+pillow==13.0.0
 protobuf==7.36.2
+psutil==7.2.2
 pydantic==2.14.4
 pydantic-core==2.50.5
 pydantic-extra-types==2.11.1
 pydantic-settings==2.16.3
 pygments==2.21.0
+pyrefly==1.5.0
 python-dotenv==1.2.4
 python-multipart==0.0.34
 pyyaml==6.0.4
@@ -60,9 +64,12 @@ sentry-sdk==3.0.1
 setuptools==78.1.0
 shellingham==1.5.4
 starlette==1.10.0
+structlog==26.1.0
 sympy==1.14.0
 tokenizers==0.23.3
 torch==2.15.0+cpu
+torchcodec==0.0.0.dev0
+torchvision==0.29.2
 tqdm==4.70.1
 transformers==5.24.1
 truststore==0.10.5
