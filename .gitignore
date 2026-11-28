@@ -12,3 +12,4 @@ wheels/
 # data directory
 data
 build
+output

@@ -1,5 +1,6 @@
 from pathlib import Path
 from transformers import pipeline
+# pyrefly: ignore[missing-import]
 from accelerate import Accelerator
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -16,4 +17,5 @@ pipeline = pipeline(
     device=device,
 )
 result = pipeline(str(AUDIO_FILE), batch_size=6, language="en", return_timestamps=True)
+# pyrefly: ignore[bad-index]
 print(result["chunks"])
