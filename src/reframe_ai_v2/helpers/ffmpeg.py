@@ -22,3 +22,24 @@ def generate_low_res_low_fps_proxy(input_video: str, output_proxy: str):
     ]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     print(f"proxy chunk generated: {output_proxy}")
+
+
+def extract_audio(input_video, output_audio):
+    """Extracts 16kHz mono audio WAV for Whisper transcription."""
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-i",
+        input_video,
+        "-vn",
+        "-acodec",
+        "pcm_s16le",
+        "-ar",
+        "16000",
+        "-ac",
+        "1",
+        output_audio,
+    ]
+    # Run the command and raise an exception if ffmpeg fails
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    print(f"✅ Audio extracted to {output_audio}")
