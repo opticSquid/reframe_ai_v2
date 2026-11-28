@@ -1,4 +1,4 @@
-from reframe_ai_v2.helpers import extract_audio, extract_low_fps_video_chunks
+from reframe_ai_v2.stages import stage1, stage2
 import structlog
 
 
@@ -23,15 +23,17 @@ def main():
 
         input_video = "/home/soumalya/Development/reframe_ai_v2/data/videos/video2.mp4"
         structlog.contextvars.bind_contextvars(input_video=input_video)
-        log.info("phase 1 is starting...")
-        output_audio_dir = "/home/soumalya/Development/reframe_ai_v2/output/audio"
-        output_video_dir = "/home/soumalya/Development/reframe_ai_v2/output/video"
 
-        log.debug("starting audio extraction")
-        extract_audio(input_video, output_audio_dir, log)
+        stage1(
+            input_video,
+            "/home/soumalya/Development/reframe_ai_v2/output/audio",
+            "/home/soumalya/Development/reframe_ai_v2/output/video",
+            log,
+        )
 
-        log.debug("starting video chunk extraction")
-        extract_low_fps_video_chunks(input_video, output_video_dir, log)
+        stage2(log)
+
+        log.info("Reframe AI v2 has completed its tasks.")
 
 
 main()
